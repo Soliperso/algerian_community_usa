@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Navigation from '@/components/Navigation'
+import { FlagIcon } from '@/components/UIIcons'
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true)
@@ -262,8 +263,8 @@ export default function Home() {
                 <p>&copy; 2025 Algerian Community USA. All rights reserved.</p>
               </div>
               <div className="flex items-center space-x-6 text-sm text-gray-400">
-                <span>🇩🇿 Made with pride for the Algerian diaspora</span>
-                <span>🇺🇸 Based in the United States</span>
+                <span className="flex items-center"><FlagIcon className="w-4 h-4 mr-1 text-green-600" /> Made with pride for the Algerian diaspora</span>
+                <span className="flex items-center"><FlagIcon className="w-4 h-4 mr-1 text-blue-600" /> Based in the United States</span>
               </div>
             </div>
           </div>

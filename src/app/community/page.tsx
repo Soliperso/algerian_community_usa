@@ -6,6 +6,7 @@ import Navigation from '@/components/Navigation'
 import ScrollProgress from '@/components/ScrollProgress'
 import AnimatedBackground from '@/components/AnimatedBackground'
 import { ChatIcon } from '@/components/AnimatedIcons'
+import { UsersIcon, ChatBubbleIcon, BuildingIcon, LocationIcon } from '@/components/UIIcons'
 
 interface CommunityMember {
   id: number
@@ -119,9 +120,9 @@ const Community = () => {
   ])
 
   const tabs = [
-    { id: 'members', name: 'Members', icon: '👥' },
-    { id: 'forum', name: 'Forum', icon: '💬' },
-    { id: 'groups', name: 'Groups', icon: '🏢' }
+    { id: 'members', name: 'Members', icon: <UsersIcon className="w-4 h-4" /> },
+    { id: 'forum', name: 'Forum', icon: <ChatBubbleIcon className="w-4 h-4" /> },
+    { id: 'groups', name: 'Groups', icon: <BuildingIcon className="w-4 h-4" /> }
   ]
 
   const communityGroups = [
@@ -236,7 +237,7 @@ const Community = () => {
                   {tabs.map((tab) => (
                     <motion.button
                       key={tab.id}
-                      onClick={() => setActiveTab(tab.id as string)}
+                      onClick={() => setActiveTab(tab.id as 'members' | 'forum' | 'groups')}
                       className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
                         activeTab === tab.id
                           ? 'bg-green-600 text-white shadow-lg'
@@ -279,7 +280,10 @@ const Community = () => {
                         </div>
                         <h3 className="text-xl font-bold text-gray-900 mb-1">{member.name}</h3>
                         <p className="text-green-600 font-medium mb-2">{member.title}</p>
-                        <p className="text-gray-600 text-sm mb-3">📍 {member.location}</p>
+                        <div className="flex items-center justify-center text-gray-600 text-sm mb-3">
+                          <LocationIcon className="w-4 h-4 mr-1" />
+                          {member.location}
+                        </div>
                         <p className="text-gray-700 text-sm mb-4">{member.bio}</p>
                         <div className="flex flex-wrap gap-1 justify-center mb-4">
                           {member.interests.map((interest) => (

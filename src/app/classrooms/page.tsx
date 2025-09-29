@@ -6,6 +6,7 @@ import Navigation from '@/components/Navigation'
 import ScrollProgress from '@/components/ScrollProgress'
 import AnimatedBackground from '@/components/AnimatedBackground'
 import { GraduationIcon } from '@/components/AnimatedIcons'
+import { LiveDotIcon, CheckmarkIcon } from '@/components/UIIcons'
 
 interface Course {
   id: number
@@ -361,7 +362,7 @@ const Classrooms = () => {
                       <div className="absolute top-4 right-4">
                         {course.isLive && (
                           <span className="px-3 py-1 bg-red-500 text-white text-xs rounded-full animate-pulse">
-                            🔴 Live
+                            <LiveDotIcon className="w-3 h-3 mr-1" /> Live
                           </span>
                         )}
                       </div>
@@ -408,7 +409,7 @@ const Classrooms = () => {
                         <div className="flex flex-wrap gap-1">
                           {course.features.slice(0, 3).map((feature) => (
                             <span key={feature} className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">
-                              ✓ {feature}
+                              <CheckmarkIcon className="w-3 h-3 mr-1" /> {feature}
                             </span>
                           ))}
                         </div>

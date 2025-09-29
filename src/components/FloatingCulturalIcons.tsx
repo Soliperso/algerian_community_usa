@@ -99,11 +99,7 @@ const FloatingCulturalIcons = () => {
             }}
           >
             <IconComponent 
-              className="w-4 h-4" 
-              style={{ 
-                width: `${icon.size * 0.6}px`, 
-                height: `${icon.size * 0.6}px` 
-              }} 
+              className={`w-4 h-4`}
             />
           </motion.div>
         )

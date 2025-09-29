@@ -6,6 +6,7 @@ import Navigation from '@/components/Navigation'
 import ScrollProgress from '@/components/ScrollProgress'
 import AnimatedBackground from '@/components/AnimatedBackground'
 import { BookIcon } from '@/components/AnimatedIcons'
+import { DocumentIcon, GlobeIcon, VideoIcon, ClipboardIcon, EditIcon, BookOpenIcon } from '@/components/UIIcons'
 
 interface Resource {
   id: number
@@ -160,12 +161,12 @@ const Resources = () => {
 
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case 'document': return '📄'
-      case 'website': return '🌐'
-      case 'video': return '🎥'
-      case 'guide': return '📋'
-      case 'form': return '📝'
-      default: return '📚'
+      case 'document': return <DocumentIcon className="w-6 h-6 text-blue-600" />
+      case 'website': return <GlobeIcon className="w-6 h-6 text-green-600" />
+      case 'video': return <VideoIcon className="w-6 h-6 text-red-600" />
+      case 'guide': return <ClipboardIcon className="w-6 h-6 text-purple-600" />
+      case 'form': return <EditIcon className="w-6 h-6 text-orange-600" />
+      default: return <BookOpenIcon className="w-6 h-6 text-gray-600" />
     }
   }
 
@@ -261,7 +262,9 @@ const Resources = () => {
                     whileHover={{ scale: 1.02 }}
                   >
                     <div className="flex items-start justify-between mb-4">
-                      <span className="text-3xl">{getTypeIcon(resource.type)}</span>
+                      <div className="flex items-center justify-center w-12 h-12 bg-gray-50 rounded-lg">
+                        {getTypeIcon(resource.type)}
+                      </div>
                       <span className={`px-3 py-1 text-white text-xs rounded-full ${getCategoryColor(resource.category)}`}>
                         {resource.category}
                       </span>
@@ -340,7 +343,9 @@ const Resources = () => {
                     whileHover={{ scale: 1.02 }}
                   >
                     <div className="flex items-start justify-between mb-4">
-                      <span className="text-2xl">{getTypeIcon(resource.type)}</span>
+                      <div className="flex items-center justify-center w-10 h-10 bg-gray-50 rounded-lg">
+                        {getTypeIcon(resource.type)}
+                      </div>
                       <div className="flex items-center space-x-2">
                         <span className={`px-2 py-1 text-white text-xs rounded ${getCategoryColor(resource.category)}`}>
                           {resource.category}
